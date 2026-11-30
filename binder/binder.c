@@ -75,6 +75,7 @@
 
 #include "binder_alloc.h"
 #include "binder_internal.h"
+#include "deps.h"
 #include "binder_trace.h"
 
 #ifndef task_euid
@@ -6197,6 +6198,10 @@ static int __init binder_init(void)
 	struct binder_device *device;
 	struct hlist_node *tmp;
 	char *device_names = NULL;
+
+	ret = binder_deps_init();
+	if (ret)
+		return ret;
 
 	ret = binder_alloc_shrinker_init();
 	if (ret)
